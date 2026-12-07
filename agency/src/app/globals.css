@@ -5855,11 +5855,19 @@ body:has(.policies-page) { overflow-x: clip; }
 
 /* Keep the homepage snapshot compact on phones without changing desktop cards. */
 @media screen and (max-width: 767px) {
-  .home-company-snapshot .stats-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
-  .home-company-snapshot .stats-item { aspect-ratio: 1; padding: clamp(.875rem, 3vw, 1.5rem); justify-content: space-between; }
-  .home-company-snapshot .snapshot-card-description { display: none; }
-  .home-company-snapshot .stats-item > .margin-bottom { margin-bottom: .5rem; }
-  .home-company-snapshot .stat-item-content .heading-style-h6 { margin-bottom: 0; }
+  .home-company-snapshot .stats-list,
+  .section-stat .stats-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
+  .section-stat .stats-list { grid-auto-flow: dense; }
+  .home-company-snapshot .stats-item,
+  .section-stat .stats-item { aspect-ratio: 1; padding: clamp(.875rem, 3vw, 1.5rem); justify-content: space-between; }
+  .section-stat .stats-item.is-wide { grid-column: span 2; aspect-ratio: 2 / 1; }
+  .section-stat .stat-image-wrapper { aspect-ratio: 1; height: 100%; }
+  .home-company-snapshot .snapshot-card-description,
+  .section-stat .stat-item-content > .margin-top { display: none; }
+  .home-company-snapshot .stats-item > .margin-bottom,
+  .section-stat .stats-item > .margin-bottom { margin-bottom: .5rem; }
+  .home-company-snapshot .stat-item-content .heading-style-h6,
+  .section-stat .stat-item-content .heading-style-h6 { margin-bottom: 0; }
 }
 
 

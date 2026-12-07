@@ -136,9 +136,19 @@ function PortfolioCardItem({ project }: { project: ConsolidatedProject }) {
   );
 }
 
+function ArrowIcon() {
+  return (
+    <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" viewBox="0 0 256 256">
+      <path fill="currentColor" d="M128 26a102 102 0 1 0 102 102A102.2 102.2 0 0 0 128 26Zm0 192a90 90 0 1 1 90-90a90.1 90.1 0 0 1-90 90Zm34-118v48a6 6 0 0 1-12 0v-33.5l-45.8 45.7a5.9 5.9 0 0 1-8.4-8.4l45.7-45.8H108a6 6 0 0 1 0-12h48a6 6 0 0 1 6 6Z" />
+    </svg>
+  );
+}
+
 function MobileCardItem({ project }: { project: ConsolidatedProject }) {
   const primaryUrl = project.links.caseStudy;
   const cutoutImage = project.image || `/images/projects/${project.slug}.png`;
+  const displayTags = project.tags.slice(0, 3);
+  const extraTags = project.tags.length - 3;
 
   return (
     <article className="work-project-item">
@@ -169,23 +179,41 @@ function MobileCardItem({ project }: { project: ConsolidatedProject }) {
             <p className="text-size-regular">
               {project.description}
             </p>
-            {project.tags.length > 0 && (
+            {displayTags.length > 0 && (
               <div className="project-tag-list">
-                {project.tags.slice(0, 2).map((tag) => (
+                {displayTags.map((tag) => (
                   <div key={tag} className="project-tag">
-                    {tag}
+                    <div>{tag}</div>
                   </div>
                 ))}
+                {extraTags > 0 && (
+                  <div className="project-tag is-count">
+                    <div>+{extraTags}</div>
+                  </div>
+                )}
               </div>
             )}
           </div>
           <div className="project-button-wrapper">
-            <Link href={primaryUrl} className="portfolio-case-study-btn is-mobile">
-              View case study{" "}
-              <span className="portfolio-arrow-icon" aria-hidden="true">
-                ↗
-              </span>
+            <Link href={primaryUrl} className="button-link">
+              <div className="button-text-item">View project</div>
+              <div className="button-arrow">
+                <ArrowIcon />
+              </div>
             </Link>
+            {project.links.siteUrl && (
+              <a
+                href={project.links.siteUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="button-link"
+              >
+                <div className="button-text-item">Visit site</div>
+                <div className="button-arrow">
+                  <ArrowIcon />
+                </div>
+              </a>
+            )}
           </div>
         </div>
       </div>
