@@ -122,10 +122,10 @@ export default function ContactPage() {
                       </div>
                       <ScrollReveal priority delay={0.2}>
                         <p className="text-size-medium contact-description-desktop" style={{ maxWidth: "28rem" }}>
-                          Ready to transform your brand&apos;s digital presence
-                          and unlock the full potential of social media
-                          marketing? Reach out today, and let&apos;s start
-                          crafting your success story together.
+                          Ready to build a product, sharpen your brand, or
+                          automate your operations? Reach out today and
+                          let&apos;s start crafting your next digital solution
+                          together.
                         </p>
                       <p className="text-size-medium contact-description-mobile">Tell us about your project. Send your details and continue on WhatsApp.</p>
                       </ScrollReveal>

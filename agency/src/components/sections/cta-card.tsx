@@ -16,7 +16,7 @@ interface CtaCardProps {
 export default function CtaCard({
   tagline = "Get in touch",
   heading = "Lets work together",
-  description = "Ready to transform your brand's digital presence and unlock the full potential of social media marketing? Reach out today, and let's start crafting your success story together.",
+  description = "Ready to build a product, sharpen your brand, or automate your operations? Reach out today and let's start crafting your next digital solution together.",
   buttonText = "Get in touch",
   buttonHref = "/contact",
   secondaryButtonText = "Book a call",

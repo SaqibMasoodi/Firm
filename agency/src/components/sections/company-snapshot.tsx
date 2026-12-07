@@ -26,10 +26,10 @@ export default function CompanySnapshot() {
                     </div>
                     <ScrollReveal delay={0.2}>
                       <p className="text-size-medium">
-                        Founded in Manchester in 2011, Northforge Labs is a cutting-edge
-                        social media marketing agency that empowers brands with
-                        tailored strategies, driving unparalleled engagement and
-                        growth in the digital realm.
+                        Founded in Kashmir Valley, Northforge Labs is a
+                        full-stack technology and creative agency building
+                        custom software, design, automation, and digital growth
+                        for modern brands.
                       </p>
                     </ScrollReveal>
                   </div>
@@ -44,20 +44,18 @@ export default function CompanySnapshot() {
 
                 <ScrollReveal delay={0.2}>
                   <div className="stats-list">
-                    {/* Item 1: Tall White Card (spans 2 rows) */}
-                    <div className="stats-item is-tall">
+                    {/* Item 1: Square Card */}
+                    <div className="stats-item">
                       <div className="margin-bottom margin-large">
-                        <div className="stat-number">30</div>
+                        <div className="stat-number">10+</div>
                       </div>
                       <div className="stat-item-content">
                         <h3 className="heading-style-h6">Team members</h3>
                         <div className="margin-top margin-xxsmall">
                           <p className="text-size-regular">
-                            Our dedicated team members have played a pivotal
-                            role in transforming challenges into success
-                            stories, employing their expertise and creativity to
-                            craft bespoke solutions that drive real results for
-                            our clients.
+                            Our multidisciplinary team of engineers, designers,
+                            and strategists turns complex ideas into reliable
+                            digital products.
                           </p>
                         </div>
                       </div>
@@ -66,8 +64,8 @@ export default function CompanySnapshot() {
                     {/* Item 2: Skyline Meeting Image */}
                     <div className="stat-image-wrapper">
                       <Image
-                        src="/images/placeholder.svg"
-                        alt="City view office"
+                        src="/images/about/snapshot-studio.webp"
+                        alt="Northforge Labs studio collaboration"
                         width={800}
                         height={533}
                         className="stat-image"
@@ -78,34 +76,32 @@ export default function CompanySnapshot() {
                     {/* Item 3: Dark Black Card */}
                     <div className="stats-item is-dark">
                       <div className="margin-bottom margin-large">
-                        <div className="stat-number">98%</div>
+                        <div className="stat-number">8</div>
                       </div>
                       <div className="stat-item-content">
-                        <h3 className="heading-style-h6">Satisfaction rate</h3>
+                        <h3 className="heading-style-h6">Core disciplines</h3>
                         <div className="margin-top margin-xxsmall">
                           <p className="text-size-regular">
-                            Northforge Labs boasts an impressive client satisfaction rate of
-                            98%, reflecting our commitment to excellence and the
-                            effectiveness of our strategies in meeting client
-                            objectives.
+                            From software development, UI/UX, and branding to
+                            business automation, video production, and digital
+                            marketing—we handle the full stack under one roof.
                           </p>
                         </div>
                       </div>
                     </div>
 
-                    {/* Item 4: Lime Green Card */}
-                    <div className="stats-item is-green">
+                    {/* Item 4: Wide Lime Green Card (spans left to middle) */}
+                    <div className="stats-item is-green is-wide">
                       <div className="margin-bottom margin-large">
-                        <div className="stat-number">236+</div>
+                        <div className="stat-number">21+</div>
                       </div>
                       <div className="stat-item-content">
                         <h3 className="heading-style-h6">Happy clients</h3>
                         <div className="margin-top margin-xxsmall">
                           <p className="text-size-regular">
-                            We&apos;ve had the privilege of partnering with a
-                            diverse range of businesses, from startups to
-                            established enterprises, each with their unique
-                            challenges and aspirations.
+                            We&apos;ve partnered with startups, local
+                            businesses, and organizations across India and
+                            abroad—each with their own goals and challenges.
                           </p>
                         </div>
                       </div>
@@ -114,8 +110,8 @@ export default function CompanySnapshot() {
                     {/* Item 5: Whiteboard Meeting Image */}
                     <div className="stat-image-wrapper">
                       <Image
-                        src="/images/placeholder.svg"
-                        alt="Meeting room brainstorming"
+                        src="/images/about/snapshot-brainstorm.webp"
+                        alt="Northforge Labs brainstorming and wireframing session"
                         width={800}
                         height={533}
                         className="stat-image"

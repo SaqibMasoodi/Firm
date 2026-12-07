@@ -58,11 +58,10 @@ export default async function AboutPage() {
                   </div>
                   <ScrollReveal delay={0.2}>
                     <p className="text-size-medium">
-                      We&apos;re not just a social media marketing agency—we&apos;re
-                      your ticket to digital excellence and engagement growth.
-                      With a canvas as vast as the internet, your business has
-                      limitless potential to connect with its audience. And
-                      we&apos;re here to paint that picture of success.
+                      Based in Kashmir Valley, we are a full-stack technology
+                      and creative agency building custom software, mobile
+                      apps, UI/UX design, brand systems, AI automation, and
+                      digital growth campaigns under one roof.
                     </p>
                   </ScrollReveal>
                   <div className="margin-top margin-medium">

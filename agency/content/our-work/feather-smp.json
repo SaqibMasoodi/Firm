@@ -1,0 +1,31 @@
+{
+  "id": "feather-smp",
+  "title": "Feather SMP",
+  "description": "A web platform for Feather SMP, a cross-play Java & Bedrock Minecraft Survival Multiplayer server featuring custom enchants, a balanced player economy, and intuitive land claims.",
+  "image": "/images/our-work/feather-smp/cover-optimized.webp",
+  "cutoutImage": "/images/projects/feather-smp.webp",
+  "imagePosition": "40% 58%",
+  "imageScale": 1.2,
+  "slug": "feather-smp",
+  "category": "websites",
+  "siteUrl": "https://feathersmp.com/",
+  "playStoreUrl": "",
+  "appDownloadUrl": "",
+  "additionalCategories": [],
+  "tags": [
+    "Website",
+    "Web App",
+    "Gaming",
+    "UI/UX",
+    "Minecraft"
+  ],
+  "client": "Feather SMP",
+  "challenge": "Give a cross-play Java and Bedrock Minecraft Survival Multiplayer community a fast, clear web presence that communicates server rules, economy, custom enchants, and connection details at a glance.",
+  "solution": "Built a responsive web portal with custom gaming-inspired typography, dark/light theme support, and clear server onboarding around play.feathersmp.com:25568.",
+  "results": [
+    "Responsive web portal delivered for Java and Bedrock players",
+    "Clear presentation of custom enchants, land claims, and player economy",
+    "Direct server IP onboarding and social sharing metadata configured",
+    "Custom typography and theme-aware UI implemented"
+  ]
+}

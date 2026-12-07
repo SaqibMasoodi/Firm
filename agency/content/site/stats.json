@@ -1,14 +1,14 @@
 [
   {
-    "value": "98%",
-    "label": "Satisfaction rate",
-    "description": "Northforge Labs boasts an impressive client satisfaction rate of 98%, reflecting our commitment to excellence and the effectiveness of our strategies in meeting client objectives.",
+    "value": "8",
+    "label": "Core disciplines",
+    "description": "From software development, UI/UX, and branding to business automation, video production, and digital marketing—we handle the full stack under one roof.",
     "variant": "dark"
   },
   {
-    "value": "236+",
+    "value": "21+",
     "label": "Happy clients",
-    "description": "We've had the privilege of partnering with a diverse range of businesses, from startups to established enterprises, each with their unique challenges and aspirations.",
+    "description": "We've partnered with startups, local businesses, and organizations across India and abroad—each with their own goals and challenges.",
     "variant": "green"
   },
   {
@@ -18,21 +18,21 @@
     "variant": "dark"
   },
   {
-    "value": "10+",
+    "value": "7+",
     "label": "Years of experience",
-    "description": "Celebrating a decade of excellence, Northforge Labs has been at the forefront of the technology and creative industry. Our extensive experience has established us as trusted partners for brands looking to make an impact.",
+    "description": "With 7+ years of hands-on experience across engineering, design, and digital growth, Northforge Labs builds practical, lasting products for ambitious brands.",
     "variant": "green"
   },
   {
-    "value": "21",
-    "label": "Countries with clients",
-    "description": "With clients spread across 21+ countries, Northforge Labs combines global reach with local expertise. This unique approach enables us to tailor solutions that resonate on a global scale.",
+    "value": "Global",
+    "label": "Clients across India & abroad",
+    "description": "From Kashmir Valley to clients across India and abroad, Northforge Labs pairs local understanding with global engineering and design standards.",
     "variant": "dark"
   },
   {
     "value": "24/7",
-    "label": "Support from our team",
-    "description": "Our commitment to our clients extends beyond regular business hours. Northforge Labs offers 24/7 customer support to ensure that our clients always have access to the assistance and guidance they need.",
+    "label": "Customer support",
+    "description": "Our commitment to our clients extends beyond regular business hours. Northforge Labs offers 24/7 customer support to ensure our clients always have access to the assistance they need.",
     "variant": "green"
   }
 ]

@@ -212,6 +212,7 @@ export default function OurWorkPortfolio({ projects = [] }: OurWorkPortfolioProp
     const soulspeed = findBySlug("soulspeed-mc");
     const wolf = findBySlug("wolf-adventures-kashmir");
     const balam = findBySlug("balam-reserve");
+    const feather = findBySlug("feather-smp");
 
     const items: ConsolidatedProject[] = [
       {
@@ -341,6 +342,24 @@ export default function OurWorkPortfolio({ projects = [] }: OurWorkPortfolioProp
         links: {
           caseStudy: "/our-work/balam-reserve",
           siteUrl: balam?.siteUrl || undefined,
+        },
+      },
+      {
+        id: "feather-smp",
+        title: feather?.title || "Feather SMP",
+        description: feather?.description || "Cross-play Java & Bedrock Minecraft Survival Multiplayer server portal.",
+        tags: feather?.tags && feather.tags.length > 0 ? feather.tags : ["Website", "Gaming"],
+        slug: "feather-smp",
+        image: feather?.cutoutImage || "/images/projects/feather-smp.webp",
+        coverImage: feather?.image || "/images/our-work/feather-smp/cover-optimized.webp",
+        imagePosition: feather?.imagePosition || "50% 50%",
+        imageScale: feather?.imageScale ?? 1,
+        categories: ["web-dev", "branding"],
+        blobColor: "#F1F5F9",
+        blobRadius: "48% 52% 55% 45% / 45% 55% 45% 55%",
+        links: {
+          caseStudy: "/our-work/feather-smp",
+          siteUrl: feather?.siteUrl || undefined,
         },
       },
     ];

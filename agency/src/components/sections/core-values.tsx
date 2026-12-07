@@ -28,13 +28,13 @@ const valuesData = [
   {
     title: "Continuous Learning and Adaptation",
     description:
-      "We embrace ongoing education and adapt quickly to changes, keeping our strategies on the cutting edge of social media trends.",
+      "We embrace ongoing learning and adapt quickly to new technologies, keeping our engineering, design, and growth strategies ahead of the curve.",
     isGrey: false,
   },
   {
     title: "Collaborative Teamwork",
     description:
-      "Our team's diverse talents come together in unity, creating synergistic solutions that amplify our clients' social media presence.",
+      "Our engineers, designers, and strategists work as one cohesive unit, delivering integrated software, creative, and marketing solutions.",
     isGrey: true,
   },
 ];

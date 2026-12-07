@@ -2878,6 +2878,10 @@ button,
   grid-row: span 2;
 }
 
+.stats-item.is-wide {
+  grid-column: span 2;
+}
+
 .stats-item.is-dark {
   background-color: var(--black);
   color: var(--white);
