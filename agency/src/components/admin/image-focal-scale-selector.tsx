@@ -13,6 +13,7 @@ interface ImageFocalScaleSelectorProps {
   position?: string;
   scale?: number;
   containerLabel?: string;
+  variant?: "desktop" | "mobile";
   onChange: (updates: { position?: string; scale?: number }) => void;
 }
 
@@ -55,6 +56,7 @@ export default function ImageFocalScaleSelector({
   position = "50% 50%",
   scale = 1,
   containerLabel = "LIVE CARD PREVIEW",
+  variant = "desktop",
   onChange,
 }: ImageFocalScaleSelectorProps) {
   const currentPos = useMemo(() => parsePositionString(position), [position]);
@@ -155,7 +157,7 @@ export default function ImageFocalScaleSelector({
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "0.75rem" }}>
         <div>
           <div style={{ fontSize: "1rem", fontWeight: 700, color: "#111827", display: "flex", alignItems: "center", gap: "0.5rem" }}>
-            <span>Project Card Live Framing & Scale</span>
+            <span>{variant === "mobile" ? "Mobile Card Live Framing & Scale" : "Project Card Live Framing & Scale"}</span>
             <span style={{
               fontSize: "0.68rem",
               fontWeight: 700,
@@ -193,7 +195,122 @@ export default function ImageFocalScaleSelector({
         </div>
       </div>
 
-      {/* FULL REALISTIC PROJECT CARD CONTAINER */}
+      {variant === "mobile" ? (
+        /* REALISTIC 2-COL MOBILE CARD PREVIEW */
+        <div style={{
+          display: "flex",
+          justifyContent: "center",
+          padding: "1.25rem",
+          backgroundColor: "#f3f4f6",
+          borderRadius: "1.5rem",
+          border: "1px dashed #d1d5db",
+        }}>
+          <div style={{
+            width: "220px",
+            backgroundColor: "#ffffff",
+            borderRadius: "1rem",
+            padding: "0.5rem",
+            border: "1px solid rgba(0, 0, 0, 0.08)",
+            boxShadow: "0 8px 24px -8px rgba(0, 0, 0, 0.08)",
+            display: "flex",
+            flexDirection: "column",
+            gap: "0.375rem",
+          }}>
+            <div
+              ref={visualRef}
+              onPointerDown={handlePointerDown}
+              style={{
+                position: "relative",
+                width: "100%",
+                aspectRatio: "16 / 11",
+                borderRadius: "0.875rem",
+                backgroundColor: "#ffffff",
+                border: "1px solid rgba(0, 0, 0, 0.06)",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                overflow: "hidden",
+                padding: "0.5rem",
+                boxSizing: "border-box",
+                cursor: isDragging ? "grabbing" : "grab",
+                userSelect: "none",
+                touchAction: "none",
+              }}
+            >
+              {image ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  key={image}
+                  src={image}
+                  alt={alt}
+                  style={{
+                    width: "100%",
+                    height: "100%",
+                    objectFit: "contain",
+                    transform: `translate(${currentPos.x - 50}%, ${currentPos.y - 50}%) scale(${currentScale})`,
+                    transformOrigin: "center",
+                    display: "block",
+                    pointerEvents: "none",
+                    transition: isDragging ? "none" : "transform 0.15s ease-out",
+                  }}
+                />
+              ) : (
+                <span style={{ color: "#9ca3af", fontSize: "0.75rem" }}>No image</span>
+              )}
+              <div style={{
+                position: "absolute",
+                bottom: "6px",
+                right: "6px",
+                backgroundColor: "rgba(23, 23, 23, 0.75)",
+                color: "#ffffff",
+                fontSize: "0.62rem",
+                fontWeight: 600,
+                padding: "0.15rem 0.5rem",
+                borderRadius: "100rem",
+                pointerEvents: "none",
+                opacity: isDragging ? 0.3 : 0.85,
+              }}>
+                {isDragging ? "Moving..." : "Drag"}
+              </div>
+            </div>
+            <div style={{ padding: "0.25rem 0.15rem 0.15rem" }}>
+              <div style={{ fontSize: "0.95rem", fontWeight: 700, color: "#171717", lineHeight: 1.25 }}>
+                {title || "Project Title"}
+              </div>
+              <div style={{
+                fontSize: "0.75rem",
+                color: "#4b5563",
+                lineHeight: 1.35,
+                marginTop: "0.2rem",
+                display: "-webkit-box",
+                WebkitLineClamp: 2,
+                WebkitBoxOrient: "vertical",
+                overflow: "hidden",
+              }}>
+                {description || "Project description"}
+              </div>
+              <div style={{ display: "flex", flexWrap: "wrap", gap: "0.2rem", marginTop: "0.4rem" }}>
+                {displayTags.map((tag) => (
+                  <span key={tag} style={{
+                    fontSize: "0.625rem",
+                    padding: "0.15rem 0.35rem",
+                    borderRadius: "100rem",
+                    backgroundColor: "#f1f2f4",
+                    color: "#171717",
+                  }}>
+                    {tag}
+                  </span>
+                ))}
+              </div>
+              <div style={{ display: "flex", flexDirection: "column", gap: "0.25rem", marginTop: "0.5rem", fontSize: "0.72rem", fontWeight: 600, color: "#171717" }}>
+                <span>View project ↗</span>
+                <span>Visit site ↗</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      ) : (
+      /* FULL REALISTIC PROJECT CARD CONTAINER */
       <div
         className="portfolio-card"
         style={{
@@ -415,6 +532,7 @@ export default function ImageFocalScaleSelector({
           </div>
         </div>
       </div>
+      )}
 
       {/* 3-Column Fine-Tuning Slider Controls */}
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: "1rem" }}>

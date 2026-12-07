@@ -6,6 +6,8 @@
   "cutoutImage": "/images/projects/mershkashmir.png",
   "imagePosition": "28% 63%",
   "imageScale": 1.35,
+  "mobileImagePosition": "17% 64%",
+  "mobileImageScale": 1.75,
   "slug": "mersh-kashmir",
   "category": "websites",
   "siteUrl": "https://mershkashmir.in",

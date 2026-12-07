@@ -6,6 +6,8 @@
   "cutoutImage": "/images/projects/pockethost.png",
   "imagePosition": "64% 61%",
   "imageScale": 1.25,
+  "mobileImagePosition": "34% 62%",
+  "mobileImageScale": 1.6,
   "slug": "pockethost",
   "category": "apps",
   "siteUrl": "https://pockethost.online",

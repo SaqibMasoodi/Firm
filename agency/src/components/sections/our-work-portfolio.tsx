@@ -19,6 +19,8 @@ interface ConsolidatedProject {
   coverImage: string;
   imagePosition?: string;
   imageScale?: number;
+  mobileImagePosition?: string;
+  mobileImageScale?: number;
   categories: ProjectCategory[];
   blobColor: string;
   blobRadius: string;
@@ -149,6 +151,11 @@ function MobileCardItem({ project }: { project: ConsolidatedProject }) {
   const cutoutImage = project.image || `/images/projects/${project.slug}.png`;
   const displayTags = project.tags.slice(0, 3);
   const extraTags = project.tags.length - 3;
+  const mobilePos = parsePosition(project.mobileImagePosition || "50% 50%");
+  const mobileScale =
+    typeof project.mobileImageScale === "number" && !isNaN(project.mobileImageScale) && project.mobileImageScale > 0
+      ? project.mobileImageScale
+      : 1;
 
   return (
     <article className="work-project-item">
@@ -162,6 +169,10 @@ function MobileCardItem({ project }: { project: ConsolidatedProject }) {
               width={700}
               height={480}
               className="work-project-image mobile-card-cutout-img"
+              style={{
+                transform: `translate(${mobilePos.x - 50}%, ${mobilePos.y - 50}%) scale(${mobileScale})`,
+                transformOrigin: "center",
+              }}
               sizes="(max-width: 767px) 50vw, 42vw"
               unoptimized
             />
@@ -253,6 +264,8 @@ export default function OurWorkPortfolio({ projects = [] }: OurWorkPortfolioProp
         coverImage: dashit?.image || "/images/our-work/dashit/cover-optimized.webp",
         imagePosition: dashit?.imagePosition || "50% 50%",
         imageScale: dashit?.imageScale ?? 1,
+        mobileImagePosition: dashit?.mobileImagePosition || "50% 50%",
+        mobileImageScale: dashit?.mobileImageScale ?? 1,
         categories: ["web-dev", "mobile-apps", "branding"],
         blobColor: "#EDE9FE",
         blobRadius: "42% 58% 70% 30% / 45% 45% 55% 55%",
@@ -272,6 +285,8 @@ export default function OurWorkPortfolio({ projects = [] }: OurWorkPortfolioProp
         coverImage: dreamcabs?.image || "/images/our-work/dreamcabs/cover-optimized.webp",
         imagePosition: dreamcabs?.imagePosition || "50% 50%",
         imageScale: dreamcabs?.imageScale ?? 1,
+        mobileImagePosition: dreamcabs?.mobileImagePosition || "50% 50%",
+        mobileImageScale: dreamcabs?.mobileImageScale ?? 1,
         categories: ["web-dev", "mobile-apps"],
         blobColor: "#E2E8F0",
         blobRadius: "50% 50% 50% 50%",
@@ -291,6 +306,8 @@ export default function OurWorkPortfolio({ projects = [] }: OurWorkPortfolioProp
         coverImage: pockethost?.image || "/images/our-work/pockethost/cover-optimized.webp",
         imagePosition: pockethost?.imagePosition || "50% 50%",
         imageScale: pockethost?.imageScale ?? 1,
+        mobileImagePosition: pockethost?.mobileImagePosition || "50% 50%",
+        mobileImageScale: pockethost?.mobileImageScale ?? 1,
         categories: ["web-dev", "mobile-apps"],
         blobColor: "#EDE9FE",
         blobRadius: "40% 60% 55% 45% / 50% 45% 55% 50%",
@@ -310,6 +327,8 @@ export default function OurWorkPortfolio({ projects = [] }: OurWorkPortfolioProp
         coverImage: mersh?.image || "/images/our-work/mersh-kashmir/cover-optimized.webp",
         imagePosition: mersh?.imagePosition || "50% 50%",
         imageScale: mersh?.imageScale ?? 1,
+        mobileImagePosition: mersh?.mobileImagePosition || "50% 50%",
+        mobileImageScale: mersh?.mobileImageScale ?? 1,
         categories: ["web-dev", "branding"],
         blobColor: "#E2E8F0",
         blobRadius: "55% 45% 60% 40% / 40% 60% 40% 60%",
@@ -328,6 +347,8 @@ export default function OurWorkPortfolio({ projects = [] }: OurWorkPortfolioProp
         coverImage: soulspeed?.image || "/images/our-work/soulspeed-mc/cover-optimized.webp",
         imagePosition: soulspeed?.imagePosition || "50% 50%",
         imageScale: soulspeed?.imageScale ?? 1,
+        mobileImagePosition: soulspeed?.mobileImagePosition || "50% 50%",
+        mobileImageScale: soulspeed?.mobileImageScale ?? 1,
         categories: ["social-media", "branding"],
         blobColor: "#F1F5F9",
         blobRadius: "50% 50% 50% 50%",
@@ -346,6 +367,8 @@ export default function OurWorkPortfolio({ projects = [] }: OurWorkPortfolioProp
         coverImage: wolf?.image || "/images/our-work/wolf-adventures-kashmir/cover-optimized.webp",
         imagePosition: wolf?.imagePosition || "50% 50%",
         imageScale: wolf?.imageScale ?? 1,
+        mobileImagePosition: wolf?.mobileImagePosition || "50% 50%",
+        mobileImageScale: wolf?.mobileImageScale ?? 1,
         categories: ["web-dev", "branding"],
         blobColor: "#EDE9FE",
         blobRadius: "60% 40% 50% 50% / 50% 60% 40% 50%",
@@ -364,6 +387,8 @@ export default function OurWorkPortfolio({ projects = [] }: OurWorkPortfolioProp
         coverImage: balam?.image || "/images/our-work/balam-reserve/cover.jpg",
         imagePosition: balam?.imagePosition || "50% 50%",
         imageScale: balam?.imageScale ?? 1,
+        mobileImagePosition: balam?.mobileImagePosition || "50% 50%",
+        mobileImageScale: balam?.mobileImageScale ?? 1,
         categories: ["web-dev", "branding"],
         blobColor: "#E2E8F0",
         blobRadius: "50% 50% 50% 50%",
@@ -382,6 +407,8 @@ export default function OurWorkPortfolio({ projects = [] }: OurWorkPortfolioProp
         coverImage: feather?.image || "/images/our-work/feather-smp/cover-optimized.webp",
         imagePosition: feather?.imagePosition || "50% 50%",
         imageScale: feather?.imageScale ?? 1,
+        mobileImagePosition: feather?.mobileImagePosition || "50% 50%",
+        mobileImageScale: feather?.mobileImageScale ?? 1,
         categories: ["web-dev", "branding"],
         blobColor: "#F1F5F9",
         blobRadius: "48% 52% 55% 45% / 45% 55% 45% 55%",

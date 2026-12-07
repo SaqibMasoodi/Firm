@@ -6,6 +6,8 @@
   "cutoutImage": "/images/projects/balam-reserve.png",
   "imagePosition": "55% 63%",
   "imageScale": 1.25,
+  "mobileImagePosition": "50% 50%",
+  "mobileImageScale": 1.75,
   "slug": "balam-reserve",
   "category": "websites",
   "siteUrl": "https://thebalamreserve.com/",

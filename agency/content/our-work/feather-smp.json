@@ -6,6 +6,8 @@
   "cutoutImage": "/images/projects/feather-smp.webp",
   "imagePosition": "40% 58%",
   "imageScale": 1.2,
+  "mobileImagePosition": "26% 52%",
+  "mobileImageScale": 1.55,
   "slug": "feather-smp",
   "category": "websites",
   "siteUrl": "https://feathersmp.com/",

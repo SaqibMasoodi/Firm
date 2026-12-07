@@ -6,6 +6,8 @@
   "cutoutImage": "/images/projects/dashit.png",
   "imagePosition": "32% 58%",
   "imageScale": 1.45,
+  "mobileImagePosition": "32% 54%",
+  "mobileImageScale": 1.6,
   "slug": "dashit",
   "category": "websites",
   "siteUrl": "https://dashit.co.in",

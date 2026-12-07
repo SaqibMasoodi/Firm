@@ -146,7 +146,7 @@ export default function AdminPage() {
     "our-work": { image: "/images/headers/our-work-main.webp", objectPosition: "75% 53%", alt: "Our Work" },
   });
 
-  const updatePortfolioFramingInHeaders = (slug: string, updates: { position?: string; scale?: number; image?: string; cutoutImage?: string }) => {
+  const updatePortfolioFramingInHeaders = (slug: string, updates: { position?: string; scale?: number; mobilePosition?: string; mobileScale?: number; image?: string; cutoutImage?: string }) => {
     setAllWorkProjects((prev) =>
       prev.map((item) => {
         if (item.slug === slug) {
@@ -154,6 +154,8 @@ export default function AdminPage() {
             ...item.data,
             ...(updates.position !== undefined ? { imagePosition: updates.position } : {}),
             ...(updates.scale !== undefined ? { imageScale: updates.scale } : {}),
+            ...(updates.mobilePosition !== undefined ? { mobileImagePosition: updates.mobilePosition } : {}),
+            ...(updates.mobileScale !== undefined ? { mobileImageScale: updates.mobileScale } : {}),
             ...(updates.cutoutImage !== undefined ? { cutoutImage: updates.cutoutImage } : {}),
             ...(updates.image !== undefined ? { image: updates.image } : {}),
           };
@@ -2390,6 +2392,23 @@ export default function AdminPage() {
                             updatePortfolioFramingInHeaders(currentProject.slug, { position, scale });
                           }}
                         />
+
+                        <div style={{ marginTop: "1.75rem", paddingTop: "1.75rem", borderTop: "1px solid #e5e7eb" }}>
+                          <ImageFocalScaleSelector
+                            variant="mobile"
+                            image={currentProject.data?.cutoutImage || `/images/projects/${currentProject.slug}.png`}
+                            alt={currentProject.data?.title || currentProject.slug}
+                            title={currentProject.data?.title || currentProject.slug}
+                            description={currentProject.data?.description || ""}
+                            tags={currentProject.data?.tags || []}
+                            position={currentProject.data?.mobileImagePosition || "50% 50%"}
+                            scale={currentProject.data?.mobileImageScale ?? 1}
+                            containerLabel="MOBILE CARD CONTAINER"
+                            onChange={({ position, scale }) => {
+                              updatePortfolioFramingInHeaders(currentProject.slug, { mobilePosition: position, mobileScale: scale });
+                            }}
+                          />
+                        </div>
                       </div>
                     );
                   })()}
@@ -2580,6 +2599,27 @@ export default function AdminPage() {
                           });
                         }}
                       />
+
+                      <div style={{ marginTop: "1.75rem", paddingTop: "1.75rem", borderTop: "1px solid #e5e7eb" }}>
+                        <ImageFocalScaleSelector
+                          variant="mobile"
+                          image={editForm.cutoutImage || `/images/projects/${editForm.slug}.png`}
+                          alt={editForm.title || "Project preview"}
+                          title={editForm.title || "Project Title"}
+                          description={editForm.description || ""}
+                          tags={editForm.tags || (editForm.category ? [editForm.category] : [])}
+                          position={editForm.mobileImagePosition || "50% 50%"}
+                          scale={editForm.mobileImageScale ?? 1}
+                          containerLabel="MOBILE CARD PREVIEW"
+                          onChange={({ position, scale }) => {
+                            updateEditForm({
+                              ...editForm,
+                              ...(position !== undefined ? { mobileImagePosition: position } : {}),
+                              ...(scale !== undefined ? { mobileImageScale: scale } : {}),
+                            });
+                          }}
+                        />
+                      </div>
                     </div>
 
                     <div>

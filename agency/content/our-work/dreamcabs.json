@@ -6,6 +6,8 @@
   "cutoutImage": "/images/projects/dreamcabs.png",
   "imagePosition": "59% 44%",
   "imageScale": 1.4,
+  "mobileImagePosition": "50% 50%",
+  "mobileImageScale": 1.2,
   "slug": "dreamcabs",
   "category": "websites",
   "siteUrl": "https://dreamcabs.in",
